@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  --cyber-bg:        #050a0f;
+  --cyber-surface:   #0a1628;
+  --cyber-card:      #0d1f3c;
+  --cyber-border:    #1a3a5c;
+  --cyber-cyan:      #00d4ff;
+  --cyber-green:     #00ff88;
+  --cyber-red:       #ff3366;
+  --cyber-text:      #c9d1d9;
+  --cyber-muted:     #6e7681;
+  --page-bg:         #050a0f;
+  --sidebar-bg:      rgba(10, 22, 40, 0.95);
+  --glass-bg:        rgba(13, 31, 60, 0.7);
+  --glass-border:    rgba(26, 58, 92, 0.6);
+}
+
+[data-theme="light"] {
+  --cyber-bg:        #f0f4f8;
+  --cyber-surface:   #ffffff;
+  --cyber-card:      #e8eef5;
+  --cyber-border:    #c5d3e0;
+  --cyber-cyan:      #0099cc;
+  --cyber-green:     #00aa55;
+  --cyber-red:       #cc1144;
+  --cyber-text:      #1a2332;
+  --cyber-muted:     #5a6a7a;
+  --page-bg:         #f0f4f8;
+  --sidebar-bg:      rgba(255, 255, 255, 0.97);
+  --glass-bg:        rgba(255, 255, 255, 0.85);
+  --glass-border:    rgba(197, 211, 224, 0.8);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--cyber-bg);
+  color: var(--cyber-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--cyber-surface); }
+::-webkit-scrollbar-thumb { background: var(--cyber-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyber-cyan); }
+
+/* Glassmorphism card */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Neon glow utilities */
+.glow-cyan   { box-shadow: 0 0 15px rgba(0, 212, 255, 0.4); }
+.glow-green  { box-shadow: 0 0 15px rgba(0, 255, 136, 0.4); }
+.glow-red    { box-shadow: 0 0 15px rgba(255, 51, 102, 0.4); }
+.glow-orange { box-shadow: 0 0 15px rgba(255, 140, 0, 0.4); }
+
+.text-glow-cyan  { text-shadow: 0 0 10px rgba(0, 212, 255, 0.8); }
+.text-glow-green { text-shadow: 0 0 10px rgba(0, 255, 136, 0.8); }
+.text-glow-red   { text-shadow: 0 0 10px rgba(255, 51, 102, 0.8); }
+
+[data-theme="light"] .glow-cyan   { box-shadow: 0 0 12px rgba(0, 153, 204, 0.3); }
+[data-theme="light"] .glow-green  { box-shadow: 0 0 12px rgba(0, 170, 85, 0.3); }
+[data-theme="light"] .glow-red    { box-shadow: 0 0 12px rgba(204, 17, 68, 0.3); }
+
+/* Animated scan line */
+.scan-line {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyber-cyan), transparent);
+  animation: scan-h 4s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.3;
+}
+@keyframes scan-h {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Particle canvas */
+#particle-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* Grid background */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+[data-theme="light"] .cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 153, 204, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 153, 204, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Status badge */
+.badge-critical { @apply bg-red-900/40 text-red-400 border border-red-700/50 px-2 py-0.5 rounded text-xs font-mono; }
+.badge-high     { @apply bg-orange-900/40 text-orange-400 border border-orange-700/50 px-2 py-0.5 rounded text-xs font-mono; }
+.badge-medium   { @apply bg-yellow-900/40 text-yellow-400 border border-yellow-700/50 px-2 py-0.5 rounded text-xs font-mono; }
+.badge-info     { @apply bg-blue-900/40 text-blue-400 border border-blue-700/50 px-2 py-0.5 rounded text-xs font-mono; }
+.badge-benign   { @apply bg-green-900/40 text-green-400 border border-green-700/50 px-2 py-0.5 rounded text-xs font-mono; }
+
+/* Recharts custom */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(13, 31, 60, 0.95) !important;
+  border: 1px solid #1a3a5c !important;
+  border-radius: 8px !important;
+}

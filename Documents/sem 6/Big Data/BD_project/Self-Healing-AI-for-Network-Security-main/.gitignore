@@ -1,0 +1,30 @@
+# System files
+.DS_Store
+.env
+*.pyc
+__pycache__/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node modules
+node_modules/
+
+# Data
+*.csv
+*.pcap
+
+# Logs
+logs/
+*.log
+
+# Models
+*.h5
+*.pkl
+*.joblib
